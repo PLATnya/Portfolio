@@ -15,8 +15,7 @@ export const site: SiteConfig = {
   ownerName: "Vadym's Portfolio",
   description: "Vadym's Portfolio - Game Developer",
   taglineHtml: `Hi, my name is <span class="text-cyan-400 font-semibold">Vadym</span>
-    I'm a Game Developer, Software Engineer and AI Engineer.
-    Now I'm working on different AI and Data research related projects and a cooperative horror game called "Fear Of Faith".`,
+    I love games and tech and have no free time) Cheers!`,
   resumePath: '/resume.pdf',
   socials: [
     {
