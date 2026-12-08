@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Tabs from '../components/Tabs.astro';
 import Section from '../components/Section.astro';
-import { soundcloudArtist, soundcloudEmbeds, audioDesignVideoIds } from '../data/audio';
+import { soundcloudArtist, soundcloudEmbeds, videoSections } from '../data/audio';
 ---
 
 <Layout title="Vadym's Portfolio — Sound/Audio/Music">
@@ -31,11 +31,11 @@ import { soundcloudArtist, soundcloudEmbeds, audioDesignVideoIds } from '../data
     ))}
   </Section>
 
-  {audioDesignVideoIds.length > 0 && (
-    <Section title="Audio Design" id="audio-design">
-      {audioDesignVideoIds.map((id) => (
+  {videoSections.filter((section) => section.videoIds.length > 0).map((section) => (
+    <Section title={section.title} id={section.id}>
+      {section.videoIds.map((id) => (
         <iframe
-          title="Audio design video"
+          title={`${section.title} video`}
           class="w-full aspect-video rounded-lg"
           src={`https://www.youtube-nocookie.com/embed/${id}`}
           loading="lazy"
@@ -44,7 +44,7 @@ import { soundcloudArtist, soundcloudEmbeds, audioDesignVideoIds } from '../data
         ></iframe>
       ))}
     </Section>
-  )}
+  ))}
 
   <footer class="container mx-auto px-4 py-12 text-center text-gray-400">
     <p>Built with ❤️ by Vadym using Astro</p>

@@ -21,4 +21,7 @@ export const soundcloudEmbeds = [
   },
 ];
 
-export const audioDesignVideoIds: string[] = [];
+export const videoSections: { id: string; title: string; videoIds: string[] }[] = [
+  { id: 'fear-of-faith', title: 'FEAR OF FAITH - Sound Design/Music', videoIds: ['3Cm40RSh4Rs', 'YQPcrUi88bs'] },
+  { id: 'audio-design', title: 'Audio Design', videoIds: [] },
+];
