@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Tabs from '../components/Tabs.astro';
+import Section from '../components/Section.astro';
+import { soundcloudAlbum, audioDesignVideoIds } from '../data/audio';
+---
+
+<Layout title="Vadym's Portfolio — Sound/Audio/Music">
+  <Header />
+  <Tabs active="audio" />
+
+  <Section title="Music" id="music">
+    <div class="md:col-span-2 lg:col-span-3">
+      <iframe
+        title={`${soundcloudAlbum.artist} · ${soundcloudAlbum.title}`}
+        width="100%"
+        height="450"
+        scrolling="no"
+        frameborder="no"
+        allow="autoplay; encrypted-media"
+        src={soundcloudAlbum.embedSrc}
+      ></iframe>
+      <p class="mt-1 text-xs text-slate-600 truncate">
+        <a href={soundcloudAlbum.artistHref} target="_blank" rel="noopener noreferrer" class="hover:underline">{soundcloudAlbum.artist}</a>
+        ·
+        <a href={soundcloudAlbum.albumHref} target="_blank" rel="noopener noreferrer" class="hover:underline">{soundcloudAlbum.title}</a>
+      </p>
+    </div>
+  </Section>
+
+  {audioDesignVideoIds.length > 0 && (
+    <Section title="Audio Design" id="audio-design">
+      {audioDesignVideoIds.map((id) => (
+        <iframe
+          title="Audio design video"
+          class="w-full aspect-video rounded-lg"
+          src={`https://www.youtube-nocookie.com/embed/${id}`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      ))}
+    </Section>
+  )}
+
+  <footer class="container mx-auto px-4 py-12 text-center text-gray-400">
+    <p>Built with ❤️ by Vadym using Astro</p>
+  </footer>
+</Layout>

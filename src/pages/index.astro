@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import Tabs from '../components/Tabs.astro';
 import Section from '../components/Section.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { categories } from '../data/projects';
@@ -8,6 +9,7 @@ import { categories } from '../data/projects';
 
 <Layout title="Vadym's Portfolio">
   <Header />
+  <Tabs active="development" />
 
   {categories.map((category) => (
     <Section title={category.title} id={category.id}>

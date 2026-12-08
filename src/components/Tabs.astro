@@ -1,0 +1,29 @@
+---
+interface Props {
+  active: 'development' | 'audio';
+}
+
+const { active } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const tabs = [
+  { id: 'development', label: 'Development', href: `${baseUrl}/` },
+  { id: 'audio', label: 'Sound/Audio/Music', href: `${baseUrl}/audio/` },
+];
+---
+
+<nav class="container mx-auto px-4 flex justify-center gap-2 border-b border-slate-300">
+  {tabs.map((tab) => (
+    <a
+      href={tab.href}
+      aria-current={tab.id === active ? 'page' : undefined}
+      class:list={[
+        'px-6 py-3 font-semibold border-b-4 -mb-px transition-colors duration-300',
+        tab.id === active
+          ? 'border-orange-0 text-slate-900'
+          : 'border-transparent text-slate-600 hover:text-slate-900',
+      ]}
+    >
+      {tab.label}
+    </a>
+  ))}
+</nav>
