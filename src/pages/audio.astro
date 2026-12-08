@@ -43,14 +43,7 @@ import { soundcloudArtist, soundcloudEmbeds, videoSections } from '../data/audio
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
           ></iframe>
-          <div class="flex items-start justify-between mb-3">
-            <h3 class="text-xl font-bold text-cyan-400">{video.title}</h3>
-            {video.status && (
-              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/30">
-                {video.status}
-              </span>
-            )}
-          </div>
+          <h3 class="text-xl font-bold text-cyan-400 mb-3">{video.title}</h3>
           <p class="text-gray-300 text-sm">{video.description}</p>
         </div>
       ))}

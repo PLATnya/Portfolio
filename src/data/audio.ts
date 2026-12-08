@@ -25,7 +25,6 @@ export interface Video {
   id: string;
   title: string;
   description: string;
-  status?: string;
 }
 
 export const videoSections: { id: string; title: string; videos: Video[] }[] = [
@@ -38,14 +37,12 @@ export const videoSections: { id: string; title: string; videos: Video[] }[] = [
         title: 'Intro Cinematic',
         description:
           'Original music, sound design and timing for the intro cinematic. The score was composed to picture, with every hit, transition and effect synced to the edit to carry the story beats.',
-        status: 'work in progress',
       },
       {
         id: 'YQPcrUi88bs',
         title: 'Gameplay Capture',
         description:
-          'In-game footage featuring most of the sound design, audio engineering and ambient music I made for the game. Listen for the background music, monster sounds, environment ambience and item sounds, all mixed together to build tension during play.',
-        status: 'work in progress',
+          'In-game footage featuring most of the sound design, audio engineering and ambient music I made for the game. Listen for the background music, monster sounds, environment ambience and item sounds, all mixed together to build tension during play. Work in progress.',
       },
     ],
   },
