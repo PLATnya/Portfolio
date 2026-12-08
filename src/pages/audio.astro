@@ -31,17 +31,28 @@ import { soundcloudArtist, soundcloudEmbeds, videoSections } from '../data/audio
     ))}
   </Section>
 
-  {videoSections.filter((section) => section.videoIds.length > 0).map((section) => (
+  {videoSections.filter((section) => section.videos.length > 0).map((section) => (
     <Section title={section.title} id={section.id}>
-      {section.videoIds.map((id) => (
-        <iframe
-          title={`${section.title} video`}
-          class="w-full aspect-video rounded-lg"
-          src={`https://www.youtube-nocookie.com/embed/${id}`}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+      {section.videos.map((video) => (
+        <div class="bg-slate-900/80 backdrop-blur-lg rounded-xl p-6 border border-slate-700/40">
+          <iframe
+            title={`${section.title} · ${video.title}`}
+            class="w-full aspect-video rounded-lg mb-4"
+            src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+          <div class="flex items-start justify-between mb-3">
+            <h3 class="text-xl font-bold text-cyan-400">{video.title}</h3>
+            {video.status && (
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/30">
+                {video.status}
+              </span>
+            )}
+          </div>
+          <p class="text-gray-300 text-sm">{video.description}</p>
+        </div>
       ))}
     </Section>
   ))}
