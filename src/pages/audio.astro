@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Tabs from '../components/Tabs.astro';
 import Section from '../components/Section.astro';
-import { soundcloudAlbum, audioDesignVideoIds } from '../data/audio';
+import { soundcloudArtist, soundcloudEmbeds, audioDesignVideoIds } from '../data/audio';
 ---
 
 <Layout title="Vadym's Portfolio — Sound/Audio/Music">
@@ -11,22 +11,24 @@ import { soundcloudAlbum, audioDesignVideoIds } from '../data/audio';
   <Tabs active="audio" />
 
   <Section title="Music" id="music">
-    <div class="md:col-span-2 lg:col-span-3">
-      <iframe
-        title={`${soundcloudAlbum.artist} · ${soundcloudAlbum.title}`}
-        width="100%"
-        height="450"
-        scrolling="no"
-        frameborder="no"
-        allow="autoplay; encrypted-media"
-        src={soundcloudAlbum.embedSrc}
-      ></iframe>
-      <p class="mt-1 text-xs text-slate-600 truncate">
-        <a href={soundcloudAlbum.artistHref} target="_blank" rel="noopener noreferrer" class="hover:underline">{soundcloudAlbum.artist}</a>
-        ·
-        <a href={soundcloudAlbum.albumHref} target="_blank" rel="noopener noreferrer" class="hover:underline">{soundcloudAlbum.title}</a>
-      </p>
-    </div>
+    {soundcloudEmbeds.map((embed) => (
+      <div class="md:col-span-2 lg:col-span-3">
+        <iframe
+          title={`${soundcloudArtist.name} · ${embed.title}`}
+          width="100%"
+          height={embed.height}
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay; encrypted-media"
+          src={embed.embedSrc}
+        ></iframe>
+        <p class="mt-1 text-xs text-slate-600 truncate">
+          <a href={soundcloudArtist.href} target="_blank" rel="noopener noreferrer" class="hover:underline">{soundcloudArtist.name}</a>
+          ·
+          <a href={embed.href} target="_blank" rel="noopener noreferrer" class="hover:underline">{embed.title}</a>
+        </p>
+      </div>
+    ))}
   </Section>
 
   {audioDesignVideoIds.length > 0 && (
