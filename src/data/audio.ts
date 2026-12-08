@@ -30,7 +30,7 @@ export interface Video {
 export const videoSections: { id: string; title: string; videos: Video[] }[] = [
   {
     id: 'fear-of-faith',
-    title: 'FEAR OF FAITH - Sound Design/Music',
+    title: 'FEAR OF FAITH - Sound Design/Music/Audio Engineering',
     videos: [
       {
         id: '3Cm40RSh4Rs',
